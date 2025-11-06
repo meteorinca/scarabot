@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coaxial SCARA Visualizer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Coaxial SCARA Visualizer</h1>
+      <p>2R planar SCARA with colocated motors at the base. Z shown as text only.</p>
+    </header>
+
+    <main>
+      <section class="canvas-col">
+        <canvas id="scene" width="720" height="720"></canvas>
+        <div class="hud">
+          <span id="pose-label"></span>
+        </div>
+      </section>
+
+      <section class="controls-col">
+        <div class="row">
+          <button id="play">Play</button>
+          <button id="pause">Pause</button>
+          <button id="reset">Reset</button>
+        </div>
+
+        <div class="row">
+          <label>Speed (deg/s)
+            <input id="speed" type="range" min="1" max="180" step="1">
+          </label>
+        </div>
+
+        <div class="row">
+          <label>L1 (m)
+            <input id="L1" type="number" step="0.01">
+          </label>
+          <label>L2 (m)
+            <input id="L2" type="number" step="0.01">
+          </label>
+        </div>
+
+        <div class="row">
+          <label>θ1 (deg)
+            <input id="theta1" type="range" min="-180" max="180" step="1">
+          </label>
+          <label>θ2 (deg)
+            <input id="theta2" type="range" min="-180" max="180" step="1">
+          </label>
+        </div>
+
+        <div class="row">
+          <label>θ1 min
+            <input id="t1min" type="number" step="1">
+          </label>
+          <label>θ1 max
+            <input id="t1max" type="number" step="1">
+          </label>
+        </div>
+
+        <div class="row">
+          <label>θ2 min
+            <input id="t2min" type="number" step="1">
+          </label>
+          <label>θ2 max
+            <input id="t2max" type="number" step="1">
+          </label>
+        </div>
+
+        <div class="row">
+          <label>Show workspace cloud
+            <input id="cloud" type="checkbox" checked>
+          </label>
+          <label>Coaxial rings
+            <input id="rings" type="checkbox" checked>
+          </label>
+        </div>
+
+        <div class="row small">
+          <span>Z height: <strong id="zread"></strong> m</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    window.__PARAMS__ = {{ params | tojson | safe }};
+  </script>
+  <script src="{{ url_for('static', filename='scara.js') }}"></script>
+</body>
+</html>
